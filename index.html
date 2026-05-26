@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEFel Unipampa — Medicina Felina: Guia de Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --gray-100: #e8e8e3;
+    --gray-200: #d0d0ca;
+    --gray-400: #9a9a94;
+    --gray-600: #5a5a54;
+    --gray-800: #2a2a24;
+    --accent: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 2px solid var(--black);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gray-600);
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 440px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--black);
+  }
+
+  .stat {
+    padding: 20px;
+    border-right: 1px solid var(--black);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    display: block;
+  }
+
+  .stat-l {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+  }
+
+  .hero-right {
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right-inner {
+    position: relative;
+    z-index: 2;
+    padding: 60px;
+    text-align: center;
+  }
+
+  .cat-silhouette {
+    width: 260px;
+    height: 260px;
+    opacity: 0.15;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-nav-list a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border: 1px solid rgba(245,245,240,0.15);
+    transition: all 0.3s;
+  }
+
+  .hero-nav-list a:hover {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+
+  .hero-nav-list a span {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-left: auto;
+  }
+
+  .hero-nav-list a:hover span { color: var(--gray-600); }
+
+  /* ── SECTION BASE ── */
+  section {
+    border-bottom: 2px solid var(--black);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    border-bottom: 1px solid var(--gray-200);
+    margin-bottom: 0;
+  }
+
+  .section-num {
+    padding: 28px 24px;
+    border-right: 1px solid var(--gray-200);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  .section-title-wrap {
+    padding: 28px 48px;
+  }
+
+  .section-title-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .section-subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+
+  .section-body {
+    padding: 48px 48px 48px 128px;
+  }
+
+  /* ── CONTENT CARDS ── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .content-card {
+    padding: 36px;
+    border-right: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .content-card:nth-child(even) { border-right: none; }
+  .content-card:nth-last-child(-n+2) { border-bottom: none; }
+
+  .content-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .content-card h3 .ico {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .content-card p, .content-card li {
+    font-size: 14.5px;
+    color: var(--gray-800);
+    line-height: 1.75;
+  }
+
+  .content-card ul {
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .content-card li::before {
+    content: '→ ';
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--gray-400);
+  }
+
+  /* ── KEY POINTS ── */
+  .keypoints {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--black);
+    margin: 32px 0;
+  }
+
+  .keypoint {
+    padding: 28px 24px;
+    border-right: 1px solid var(--black);
+  }
+  .keypoint:last-child { border-right: none; }
+
+  .keypoint-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+
+  .keypoint p {
+    font-size: 14px;
+    color: var(--gray-800);
+    line-height: 1.65;
+  }
+
+  .keypoint strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--black);
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: var(--black);
+    color: var(--white);
+    padding: 36px 40px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    position: absolute;
+    top: -20px;
+    right: 30px;
+    opacity: 0.06;
+    line-height: 1;
+  }
+
+  .highlight-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .highlight-box cite {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-top: 16px;
+    font-style: normal;
+  }
+
+  /* ── INFO TABLE ── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 24px 0;
+  }
+
+  .info-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    border-bottom: 2px solid var(--black);
+    padding: 12px 16px;
+    text-align: left;
+  }
+
+  .info-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .info-table tr:hover td { background: var(--gray-100); }
+
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--black);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tag-pill.dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  /* ── TWO-COL TEXT ── */
+  .two-col-text {
+    column-count: 2;
+    column-gap: 48px;
+    font-size: 15px;
+    color: var(--gray-800);
+    line-height: 1.8;
+  }
+
+  .two-col-text p { margin-bottom: 16px; break-inside: avoid; }
+
+  /* ── STEP LIST ── */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--black);
+    margin: 24px 0;
+  }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    border-bottom: 1px solid var(--black);
+  }
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--black);
+  }
+
+  .step-content {
+    padding: 20px 24px;
+  }
+
+  .step-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.65;
+  }
+
+  /* ── EXERCISES ── */
+  #exercicios { background: var(--white); }
+
+  .quiz-container {
+    padding: 48px;
+  }
+
+  .quiz-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .quiz-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .quiz-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding-top: 8px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 2px solid var(--black);
+    transition: all 0.25s;
+    background: transparent;
+    color: var(--black);
+  }
+
+  .btn:hover, .btn.active {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .btn.primary {
+    background: var(--black);
+    color: var(--white);
+  }
+  .btn.primary:hover {
+    background: var(--gray-800);
+  }
+
+  /* progress */
+  .progress-bar-wrap {
+    height: 3px;
+    background: var(--gray-200);
+    margin-bottom: 40px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--black);
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* score board */
+  .score-board {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 32px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+  }
+  .score-board span strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--black);
+    display: block;
+    letter-spacing: -1px;
+  }
+
+  /* card */
+  .question-card {
+    border: 2px solid var(--black);
+    position: relative;
+    animation: slideIn 0.35s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: grid;
+    grid-template-columns: 64px 1fr 120px;
+    border-bottom: 2px solid var(--black);
+  }
+
+  .card-type-badge {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    padding: 12px 8px;
+    border-right: 2px solid var(--black);
+  }
+
+  .card-question {
+    padding: 24px 28px;
+  }
+
+  .card-question .q-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+
+  .card-question .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--black);
+  }
+
+  .card-meta {
+    border-left: 2px solid var(--black);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .cat-icon {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .card-meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  .options-grid {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    padding: 16px 20px;
+    border: 1px solid var(--gray-200);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--black);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--black);
+    background: var(--gray-100);
+  }
+
+  .option-letter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .option-btn.correct .option-letter { color: var(--gray-400); }
+
+  .option-btn.wrong {
+    background: var(--gray-200);
+    color: var(--gray-600);
+    border-color: var(--gray-400);
+    text-decoration: line-through;
+  }
+
+  .feedback-box {
+    margin: 0 28px 28px;
+    padding: 18px 20px;
+    border: 1px solid var(--gray-200);
+    background: var(--gray-100);
+    font-size: 14px;
+    color: var(--gray-800);
+    display: none;
+  }
+
+  .feedback-box.visible { display: block; animation: slideIn 0.2s ease; }
+
+  .feedback-box strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .card-footer {
+    border-top: 2px solid var(--black);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--gray-100);
+  }
+
+  .difficulty {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  .difficulty .dots {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 10px;
+  }
+
+  .difficulty .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    display: inline-block;
+  }
+  .difficulty .dot.filled { background: var(--black); }
+
+  /* results panel */
+  .results-panel {
+    display: none;
+    padding: 48px;
+    text-align: center;
+    animation: slideIn 0.4s ease;
+  }
+
+  .results-panel.visible { display: block; }
+
+  .results-panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2px;
+  }
+
+  .results-panel .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 96px;
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1;
+    margin: 24px 0 8px;
+  }
+
+  .results-panel .score-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 40px;
+  }
+
+  /* ── GABAPENTINA SECTION ── */
+  .drug-card {
+    border: 2px solid var(--black);
+    padding: 0;
+    margin: 28px 0;
+  }
+
+  .drug-card-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drug-card-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+  }
+
+  .drug-card-header .tag-pill {
+    border-color: rgba(245,245,240,0.3);
+    color: var(--gray-400);
+  }
+
+  .drug-card-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .drug-card-body .drug-col {
+    padding: 24px;
+    border-right: 1px solid var(--black);
+  }
+  .drug-card-body .drug-col:last-child { border-right: none; }
+
+  .drug-col-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+
+  .drug-col p, .drug-col li {
+    font-size: 13.5px;
+    color: var(--gray-800);
+    line-height: 1.7;
+  }
+
+  .drug-col ul { list-style: none; padding: 0; }
+  .drug-col li::before { content: '– '; color: var(--gray-400); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  footer p, footer a {
+    font-size: 13px;
+    color: var(--gray-400);
+    line-height: 1.8;
+    text-decoration: none;
+  }
+
+  footer a:hover { color: var(--white); }
+
+  .footer-contact a {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(245,245,240,0.1);
+    color: var(--gray-400);
+    transition: color 0.2s;
+  }
+
+  .footer-contact a:hover { color: var(--white); }
+
+  .footer-bottom {
+    background: var(--black);
+    border-top: 1px solid rgba(245,245,240,0.1);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--gray-200);
+    margin: 40px 0;
+  }
+
+  /* ── ALERT ── */
+  .alert {
+    border-left: 4px solid var(--black);
+    padding: 16px 20px;
+    background: var(--gray-100);
+    font-size: 14px;
+    color: var(--gray-800);
+    margin: 20px 0;
+    line-height: 1.65;
+  }
+
+  .alert strong { display: block; margin-bottom: 4px; }
+
+  /* ── NAV ── */
+  nav.top {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    border-bottom: 2px solid var(--black);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    height: 52px;
+    gap: 32px;
+  }
+
+  nav.top .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    color: var(--black);
+    margin-right: auto;
+  }
+
+  nav.top a:not(.nav-brand) {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gray-600);
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  nav.top a:hover { color: var(--black); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .section-body { padding: 32px 24px; }
+    .content-grid { grid-template-columns: 1fr; }
+    .content-card { border-right: none !important; }
+    .two-col-text { column-count: 1; }
+    .keypoints { grid-template-columns: 1fr; }
+    .keypoint { border-right: none; border-bottom: 1px solid var(--black); }
+    .drug-card-body { grid-template-columns: 1fr; }
+    .drug-col { border-right: none !important; border-bottom: 1px solid var(--black); }
+    footer { grid-template-columns: 1fr; gap: 32px; }
+    .card-header { grid-template-columns: 48px 1fr; }
+    .card-meta { display: none; }
+    .quiz-intro { grid-template-columns: 1fr; }
+    nav.top a:not(.nav-brand):not(:nth-child(2)) { display: none; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--black); }
+    .hero-left { padding: 36px 24px; }
+    .section-title-wrap { padding: 20px 24px; }
+    .section-header { grid-template-columns: 48px 1fr; }
+    .quiz-container { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a href="#" class="nav-brand">GEFel · Medicina Felina</a>
+  <a href="#conteudo">Conteúdo</a>
+  <a href="#transporte">Transporte</a>
+  <a href="#comportamento">Comportamento</a>
+  <a href="#farmacologia">Farmacologia</a>
+  <a href="#exercicios">Exercícios</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">HUVet Unipampa — GEFel</p>
+    <h1>Medicina<br><em>Felina</em><br>Guia de<br>Estudos</h1>
+    <p class="hero-desc">Material didático completo baseado na cartilha do Grupo de Estudos Felinos da Unipampa, com conteúdo expandido sobre bem-estar animal, manejo de estresse e farmacologia aplicada à medicina de gatos.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">4</span><span class="stat-l">Módulos</span></div>
+      <div class="stat"><span class="stat-n">20</span><span class="stat-l">Exercícios</span></div>
+      <div class="stat"><span class="stat-n">∞</span><span class="stat-l">Foco felino</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray-400);margin-bottom:28px;">Navegue pelos módulos</p>
+      <ul class="hero-nav-list">
+        <li><a href="#conteudo">01 — Transporte Felino Seguro <span>→</span></a></li>
+        <li><a href="#comportamento">02 — Comportamento & Bem-Estar <span>→</span></a></li>
+        <li><a href="#stress">03 — Manejo de Estresse <span>→</span></a></li>
+        <li><a href="#farmacologia">04 — Gabapentina: Pré-Consulta <span>→</span></a></li>
+        <li><a href="#exercicios">05 — Exercícios Avaliativos <span>→</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 1 -->
+<section id="conteudo">
+  <div class="section-header">
+    <div class="section-num">Módulo 01</div>
+    <div class="section-title-wrap">
+      <p class="section-subtitle">Transporte & Logística</p>
+      <h2>Transporte Felino<br>Seguro até o HUVet</h2>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="highlight-box">
+      <p>O transporte inadequado é uma das principais fontes de estresse agudo em gatos, podendo comprometer a qualidade do exame clínico e mascarar parâmetros fisiológicos reais. O correto acondicionamento é parte integrante do cuidado médico-veterinário.</p>
+      <cite>— Princípio central da medicina felina focada no estresse (Fear Free Veterinary)</cite>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3><span class="ico">📦</span>Por que usar caixa de transporte?</h3>
+        <ul>
+          <li>Reduz significativamente o estresse do animal durante o deslocamento</li>
+          <li>Previne fugas dentro do veículo — risco de acidentes graves</li>
+          <li>Oferece um ambiente fechado que imita a sensação de abrigo e segurança</li>
+          <li>Facilita a contenção no momento do atendimento veterinário</li>
+          <li>Protege o animal em caso de colisão ou freada brusca</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">🚗</span>Segurança dentro do veículo</h3>
+        <ul>
+          <li>Prenda a caixa no cinto de segurança para evitar deslocamentos</li>
+          <li>Cubra a caixa com um pano ou toalha para reduzir estímulos visuais externos</li>
+          <li>Mantenha o carro ventilado, sem correntes de ar diretas</li>
+          <li>Evite músicas altas — o sistema auditivo felino é altamente sensível</li>
+          <li>Direcione o ar-condicionado longe da caixa</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">📐</span>Como escolher a caixa ideal</h3>
+        <ul>
+          <li>Prefira modelos com abertura pelo topo — facilitam a retirada do gato</li>
+          <li>A caixa deve permitir que o animal fique em pé e se vire completamente</li>
+          <li>Material rígido é mais seguro e fácil de higienizar entre usos</li>
+          <li>Verifique se as travas são resistentes e seguras</li>
+          <li>Gradil frontal com boa ventilação é essencial</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">🛏️</span>Conforto dentro da caixa</h3>
+        <ul>
+          <li>Coloque uma manta ou cobertor com o cheiro familiar do gato</li>
+          <li>O cheiro do tutor também pode ter efeito calmante</li>
+          <li>Evite lavar a caixa com produtos com cheiro forte antes da consulta</li>
+          <li>Objetos familiares reduzem a ansiedade de separação</li>
+          <li>Feromonas sintéticas (Feliway) podem ser borrifadas com antecedência</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px;">Habituação gradual à caixa de transporte</h3>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Deixe a caixa sempre disponível em casa</h4>
+          <p>Não guarde a caixa no armário — quando aparece apenas antes da consulta, o gato já associa o objeto a algo negativo. Coloque-a em um canto acessível com a porta aberta.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Transforme a caixa em ambiente de descanso</h4>
+          <p>Insira uma coberta aconchegante, brinquedos e snacks dentro. O gato começará a usar espontaneamente como cama ou esconderijo, criando uma associação positiva.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Realize passeios de carro sem destinação veterinária</h4>
+          <p>Leve o gato em pequenas voltas de carro sem que o destino seja o veterinário. Isso quebra a associação "caixa → carro → veterinário → estresse".</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Inicie o processo quando ainda filhote</h4>
+          <p>A janela de socialização dos felinos vai das 2 às 9 semanas de vida. Quanto mais cedo o animal for exposto a experiências positivas com a caixa e o veículo, melhor a adaptação adulta.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Seja paciente e constante</h4>
+          <p>A habituação não acontece em um dia. Reforce positivamente cada pequeno progresso. Nunca force o gato para dentro da caixa — isso reforça a associação negativa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <strong>💡 Dica clínica importante</strong>
+      Cubrir a caixa com um pano durante o transporte não é apenas conforto — é uma técnica respaldada pela medicina comportamental. A redução de estímulos visuais diminui a ativação do eixo HPA (hipotálamo-hipófise-adrenal), reduzindo a liberação de cortisol e adrenalina.
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 2 -->
+<section id="comportamento">
+  <div class="section-header">
+    <div class="section-num">Módulo 02</div>
+    <div class="section-title-wrap">
+      <p class="section-subtitle">Etologia & Bem-Estar</p>
+      <h2>Comportamento Felino<br>& Bem-Estar Animal</h2>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="keypoints">
+      <div class="keypoint">
+        <p class="keypoint-label">Conceito-chave</p>
+        <strong>Etologia</strong>
+        <p>Estudo científico do comportamento animal em condições naturais e de cativeiro, fundamental para entender as reações do gato em ambiente clínico.</p>
+      </div>
+      <div class="keypoint">
+        <p class="keypoint-label">Conceito-chave</p>
+        <strong>Bem-Estar Animal</strong>
+        <p>Estado em que o animal está saudável, confortável, bem nutrido, seguro e capaz de expressar comportamentos naturais da sua espécie.</p>
+      </div>
+      <div class="keypoint">
+        <p class="keypoint-label">Conceito-chave</p>
+        <strong>Fear Free Medicine</strong>
+        <p>Movimento veterinário mundial que prioriza a redução de medo, ansiedade e estresse durante o atendimento, melhorando os resultados clínicos.</p>
+      </div>
+    </div>
+
+    <div class="two-col-text">
+      <p>Os gatos domésticos (<em>Felis catus</em>) são animais com instintos predatórios preservados e, ao mesmo tempo, presas potenciais em seu ambiente ancestral. Essa dualidade os torna altamente reativos a situações de novidade, especialmente em ambientes hospitalares, onde há cheiros desconhecidos, sons inusitados e a presença de outros animais.</p>
+      <p>Diferente dos cães, que possuem uma longa história de socialização interespecífica, os gatos tendem a demonstrar estresse de forma mais silenciosa e sutil. Comportamentos como imobilidade, bufada, dilatação pupilar, orelhas achatadas e cauda enrolada ao corpo são sinais claros de medo que muitas vezes são ignorados ou interpretados equivocadamente.</p>
+      <p>O tutor exerce papel fundamental na regulação emocional do animal. Gatos são altamente sensíveis às feromonas e sinais corporais de seus humanos de referência. Um tutor ansioso ou agitado pode amplificar o estado de alerta do gato, dificultando o exame clínico e o manejo veterinário.</p>
+      <p>A medicina felina moderna preconiza o manejo de baixo estresse (<em>low-stress handling</em>), que inclui abordagens gentis, uso de superfícies antiderrapantes, ambientes silenciosos, consultas sem cães na sala de espera e técnicas de contenção mínima — sempre priorizando o bem-estar emocional do paciente.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px;">Sinais de estresse felino: reconhecimento clínico</h3>
+
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>Sinal Comportamental</th>
+          <th>Intensidade</th>
+          <th>Interpretação</th>
+          <th>Conduta recomendada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Orelhas achatadas, bufada</td>
+          <td><span class="tag-pill dark">Alta</span></td>
+          <td>Medo intenso / defesa</td>
+          <td>Parar, reduzir aproximação</td>
+        </tr>
+        <tr>
+          <td>Pupilas dilatadas, imobilidade</td>
+          <td><span class="tag-pill dark">Alta</span></td>
+          <td>Resposta de congelamento</td>
+          <td>Aguardar, ambiente silencioso</td>
+        </tr>
+        <tr>
+          <td>Cauda enrolada ao corpo</td>
+          <td><span class="tag-pill">Moderada</span></td>
+          <td>Ansiedade e insegurança</td>
+          <td>Oferecer esconderijo, cobertor</td>
+        </tr>
+        <tr>
+          <td>Lambidas excessivas de nariz</td>
+          <td><span class="tag-pill">Moderada</span></td>
+          <td>Sinal de conflito interno</td>
+          <td>Reduzir estímulos, aguardar</td>
+        </tr>
+        <tr>
+          <td>Vocalização excessiva</td>
+          <td><span class="tag-pill">Moderada</span></td>
+          <td>Angústia / desorientação</td>
+          <td>Verificar conforto térmico e ambiental</td>
+        </tr>
+        <tr>
+          <td>Ronronar em contexto clínico</td>
+          <td><span class="tag-pill">Baixa</span></td>
+          <td>Pode ser autorregulação do estresse</td>
+          <td>Não interpretar como calma plena</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert">
+      <strong>⚠️ Atenção ao "efeito jaleco branco"</strong>
+      Em gatos, a hipertensão situacional (aferida no consultório) pode ser até 20–30 mmHg maior do que a aferida em ambiente domiciliar. Isso se deve ao estresse agudo de visita veterinária. A interpretação dos parâmetros clínicos deve sempre considerar o nível de estresse do paciente.
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 3 -->
+<section id="stress">
+  <div class="section-header">
+    <div class="section-num">Módulo 03</div>
+    <div class="section-title-wrap">
+      <p class="section-subtitle">Manejo Clínico</p>
+      <h2>Estratégias de Manejo<br>do Estresse Pré-Consulta</h2>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3><span class="ico">🧪</span>Feromonas sintéticas (Feliway)</h3>
+        <p>O Feliway® é um análogo sintético da feromona facial felina, responsável pela marcação de objetos familiares como seguros. Borrifar o interior da caixa de transporte 20–30 minutos antes do uso pode reduzir significativamente sinais de ansiedade e melhorar a tolerância ao transporte.</p>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">🏠</span>Objetos familiares e olfato</h3>
+        <p>O sistema olfatório é o canal sensorial mais desenvolvido dos felinos. Levar um item com o cheiro de casa (cobertor, camiseta do tutor) proporciona ancoragem olfativa em ambiente hospitalar — uma das estratégias mais simples e eficazes de conforto para gatos ansiosos.</p>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">🎵</span>Música e som ambiente</h3>
+        <p>Pesquisas indicam que música projetada para felinos (frequências específicas entre 44–79 Hz, semelhantes ao ronronar) pode reduzir sinais fisiológicos de estresse. Evitar sons altos e abruptos — motores, latidos, vozes estressadas — é igualmente importante no trajeto e na sala de espera.</p>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">🧘</span>Papel do tutor</h3>
+        <p>As emoções humanas influenciam diretamente o comportamento dos gatos, que leem sinais faciais e posturais dos tutores. Permanecer calmo, usar voz suave e evitar movimentos bruscos durante o transporte e o atendimento são condutas que impactam positivamente o bem-estar do animal.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="highlight-box">
+      <p>A visita veterinária pode ser traumática o suficiente para que o gato passe meses evitando a caixa de transporte. O cuidado no manejo do estresse não é opcional — é parte integrante da boa prática clínica felina.</p>
+      <cite>— Medicina Felina Comportamental Integrada</cite>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 4 -->
+<section id="farmacologia">
+  <div class="section-header">
+    <div class="section-num">Módulo 04</div>
+    <div class="section-title-wrap">
+      <p class="section-subtitle">Farmacologia Aplicada</p>
+      <h2>Gabapentina como<br>Tranquilizante Pré-Consulta</h2>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="alert">
+      <strong>📋 Contextualização clínica</strong>
+      O GEFel/HUVet Unipampa indica que gatos nervosos ou com histórico de complicações em atendimentos anteriores podem ser candidatos ao uso de Gabapentina como tranquilizante prévio. O contato deve ser feito via WhatsApp para avaliação individual.
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-header">
+        <h4>Gabapentina (Neurontin®)</h4>
+        <span class="tag-pill">Uso em gatos</span>
+      </div>
+      <div class="drug-card-body">
+        <div class="drug-col">
+          <p class="drug-col-label">Mecanismo de Ação</p>
+          <p>Análogo estrutural do GABA; liga-se à subunidade α₂δ dos canais de cálcio voltagem-dependentes no SNC, reduzindo a liberação de neurotransmissores excitatórios. Efeito ansiolítico, analgésico e sedativo leve.</p>
+        </div>
+        <div class="drug-col">
+          <p class="drug-col-label">Indicações em Medicina Felina</p>
+          <ul>
+            <li>Ansiedade situacional (consultas, viagens)</li>
+            <li>Gatos com histórico de agressividade no consultório</li>
+            <li>Manejo de dor crônica</li>
+            <li>Alodinia e hiperalgesia</li>
+            <li>Suporte em epilepsia refratária</li>
+          </ul>
+        </div>
+        <div class="drug-col">
+          <p class="drug-col-label">Uso Pré-Consulta</p>
+          <p>Administração oral aproximadamente <strong>90–120 minutos antes</strong> da consulta. A dose deve ser estabelecida pelo médico veterinário responsável com base no histórico e peso do paciente. <strong>Nunca automedicar.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <h3><span class="ico">✅</span>Vantagens do uso pré-consulta</h3>
+        <ul>
+          <li>Reduz medo, ansiedade e estresse (FAS) durante o exame</li>
+          <li>Permite exame físico mais completo e preciso</li>
+          <li>Reduz necessidade de contenção física agressiva</li>
+          <li>Diminui risco de ferimentos para tutor e equipe</li>
+          <li>Melhora a experiência geral do animal</li>
+          <li>Pode melhorar adesão ao tratamento a longo prazo</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3><span class="ico">⚠️</span>Pontos de atenção</h3>
+        <ul>
+          <li>Uso exclusivo sob prescrição médico-veterinária</li>
+          <li>Ajuste de dose obrigatório em pacientes com DRC (doença renal crônica)</li>
+          <li>Pode causar ataxia leve e sedação nas primeiras horas</li>
+          <li>Não dirigir em trajetos muito longos sem acompanhante após a dose</li>
+          <li>Informar o veterinário sobre outros medicamentos em uso</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXERCÍCIOS -->
+<section id="exercicios">
+  <div class="section-header">
+    <div class="section-num">Módulo 05</div>
+    <div class="section-title-wrap">
+      <p class="section-subtitle">Avaliação de conhecimentos</p>
+      <h2>20 Exercícios<br>Avaliativos</h2>
+    </div>
+  </div>
+
+  <div class="quiz-container">
+    <div class="quiz-intro">
+      <div>
+        <h3>Teste seus<br>conhecimentos</h3>
+        <p style="color:var(--gray-600);font-size:14px;margin-top:8px;">20 questões cobrindo transporte, comportamento, bem-estar e farmacologia felina. Questões de múltipla escolha, verdadeiro/falso e análise de caso.</p>
+      </div>
+      <div class="quiz-controls">
+        <button class="btn primary" onclick="startQuiz()">Iniciar Quiz</button>
+        <button class="btn" onclick="resetQuiz()">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="quiz-area" style="display:none;">
+      <div class="score-board">
+        <span><strong id="q-current">1</strong>de 20 questão</span>
+        <span><strong id="q-correct">0</strong>corretas</span>
+        <span><strong id="q-wrong">0</strong>erradas</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div id="question-container"></div>
+    </div>
+
+    <div id="results-panel" class="results-panel">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray-400);margin-bottom:12px;">Resultado Final</p>
+      <h2>Quiz<br>Concluído</h2>
+      <div class="score-big" id="final-score">—</div>
+      <p class="score-label">pontos de 20</p>
+      <p id="final-msg" style="font-size:15px;color:var(--gray-600);max-width:400px;margin:0 auto 40px;"></p>
+      <button class="btn primary" onclick="resetQuiz()">Tentar novamente</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h3>GEFel Unipampa</h3>
+    <p>Grupo de Estudos em Medicina Felina do Hospital Universitário Veterinário da Universidade Federal do Pampa — dedicado ao atendimento especializado e humanizado dos felinos domésticos.</p>
+  </div>
+  <div>
+    <h3>Sobre este material</h3>
+    <p>Conteúdo baseado na Cartilha GEFel Unipampa, expandido com referências da medicina comportamental e farmacologia felina. Uso exclusivamente educacional.</p>
+  </div>
+  <div class="footer-contact">
+    <h3>Contato</h3>
+    <a href="https://wa.me/5554981103931">WhatsApp: (54) 98110-3931</a>
+    <a href="https://instagram.com/gefelunipampa">Instagram: @gefelunipampa</a>
+    <a href="#">HUVet — Unipampa, Uruguaiana/RS</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>GEFel · HUVet Unipampa</span>
+  <span>Material educativo — Medicina Felina</span>
+</div>
+
+<script>
+const questions = [
+  // ── MÚLTIPLA ESCOLHA ──
+  {
+    type: "Múltipla escolha",
+    difficulty: 1,
+    cat: "🐱",
+    text: "Qual é o principal motivo para transportar o gato em uma caixa de transporte até o HUVet?",
+    options: [
+      "Porque é exigência legal do CRMV",
+      "Para reduzir o estresse do animal e evitar fugas",
+      "Para facilitar o estacionamento no HUVet",
+      "Porque gatos não suportam ficar soltos em carros"
+    ],
+    correct: 1,
+    explanation: "A caixa de transporte reduz o estresse do animal ao oferecer um ambiente fechado e seguro, além de evitar fugas dentro do veículo — risco de acidentes graves."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 1,
+    cat: "🐈",
+    text: "Como se deve prender a caixa de transporte dentro do carro para maior segurança?",
+    options: [
+      "No banco traseiro sem nenhuma fixação",
+      "No porta-malas trancado",
+      "No cinto de segurança",
+      "No banco do passageiro com o banco reclinado"
+    ],
+    correct: 2,
+    explanation: "A caixa deve ser presa no cinto de segurança para evitar qualquer intercorrência em caso de freada brusca ou colisão."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 1,
+    cat: "📦",
+    text: "Qual tipo de abertura é mais recomendada na caixa de transporte para facilitar a retirada do gato?",
+    options: [
+      "Abertura lateral com dobradiças",
+      "Abertura pelo topo",
+      "Abertura frontal com cadeado",
+      "Sem abertura — o fundo deve ser removível"
+    ],
+    correct: 1,
+    explanation: "Caixas que abrem pelo topo facilitam muito a retirada do gato, especialmente quando ele está com medo e tende a se encolher no fundo."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 2,
+    cat: "🧠",
+    text: "Cobrir a caixa de transporte com um pano durante o trajeto tem qual efeito comprovado?",
+    options: [
+      "Aumenta a temperatura corporal do gato, reduzindo a ansiedade",
+      "Ameniza os estímulos visuais externos, reduzindo o estresse",
+      "Facilita o acesso do veterinário ao chegar na clínica",
+      "Não tem efeito — é apenas tradição popular"
+    ],
+    correct: 1,
+    explanation: "A redução de estímulos visuais diminui a ativação do sistema nervoso simpático e do eixo HPA, reduzindo a liberação de cortisol e adrenalina — hormônios do estresse."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 2,
+    cat: "🏠",
+    text: "Qual é a recomendação do GEFel sobre a caixa de transporte em casa?",
+    options: [
+      "Guardá-la sempre no armário para não ocupar espaço",
+      "Apresentá-la ao gato apenas no dia da consulta",
+      "Deixá-la sempre disponível para o gato usar como cama",
+      "Lavá-la com desinfetante forte antes de cada uso"
+    ],
+    correct: 2,
+    explanation: "A caixa deve ficar sempre disponível em casa com um cobertor dentro — o gato passa a usá-la como cama e cria associação positiva com o objeto."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 2,
+    cat: "🐾",
+    text: "Para quebrar a associação 'caixa → carro → veterinário', qual estratégia é indicada?",
+    options: [
+      "Evitar usar a caixa para consultas e preferir mochila",
+      "Fazer pequenos passeios de carro sem destino veterinário",
+      "Dar ração dentro da caixa apenas no dia da consulta",
+      "Usar sedativos em todas as viagens de carro"
+    ],
+    correct: 1,
+    explanation: "Pequenos passeios de carro sem destino veterinário habituam o animal gradualmente ao transporte, dissociando a experiência de um evento estressante."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 2,
+    cat: "🧪",
+    text: "O Feliway® atua simulando qual substância natural dos gatos?",
+    options: [
+      "Adrenalina secretada pelas glândulas adrenais",
+      "Cortisol liberado em situações de medo",
+      "Feromona facial que marca objetos como seguros",
+      "Melatonina responsável pelo ciclo circadiano"
+    ],
+    correct: 2,
+    explanation: "O Feliway® é um análogo sintético da feromona facial felina, secretada quando o gato esfrega o rosto em objetos considerados seguros e familiares."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 3,
+    cat: "💊",
+    text: "Qual é o mecanismo de ação da Gabapentina relevante para o uso ansiolítico em gatos?",
+    options: [
+      "Bloqueio dos receptores NMDA no córtex cerebral",
+      "Ligação à subunidade α₂δ dos canais de cálcio, reduzindo neurotransmissores excitatórios",
+      "Potencialização da serotonina na fenda sináptica",
+      "Inibição da recaptação de dopamina no núcleo accumbens"
+    ],
+    correct: 1,
+    explanation: "A Gabapentina é análogo estrutural do GABA que se liga à subunidade α₂δ dos canais de cálcio voltagem-dependentes, reduzindo a liberação de neurotransmissores excitatórios e produzindo efeito ansiolítico e sedativo leve."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 3,
+    cat: "⚕️",
+    text: "Em que situação o ajuste de dose da Gabapentina é obrigatório em gatos?",
+    options: [
+      "Em gatos com mais de 5 anos de idade",
+      "Em gatos machos não castrados",
+      "Em pacientes com Doença Renal Crônica (DRC)",
+      "Em gatos com peso inferior a 3 kg"
+    ],
+    correct: 2,
+    explanation: "A Gabapentina é excretada primariamente pelos rins. Em pacientes com DRC, a função renal reduzida pode levar ao acúmulo do fármaco e potencializar seus efeitos adversos, exigindo ajuste de dose."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 2,
+    cat: "📊",
+    text: "A 'hipertensão de jaleco branco' em gatos é causada principalmente por:",
+    options: [
+      "Ingestão excessiva de sal na dieta",
+      "Doença renal crônica subclínica",
+      "Estresse agudo durante a consulta veterinária",
+      "Efeito adverso de medicamentos anti-inflamatórios"
+    ],
+    correct: 2,
+    explanation: "O estresse agudo da visita veterinária pode elevar a pressão arterial em 20–30 mmHg acima do valor basal, o que deve ser considerado na interpretação dos parâmetros clínicos."
+  },
+
+  // ── VERDADEIRO / FALSO ──
+  {
+    type: "Verdadeiro ou Falso",
+    difficulty: 1,
+    cat: "🐱",
+    text: "VERDADEIRO ou FALSO: O ronronar em ambiente clínico é sempre sinal de que o gato está relaxado e confortável.",
+    options: [
+      "Verdadeiro — ronronar indica bem-estar",
+      "Falso — o ronronar pode ser mecanismo de autorregulação do estresse"
+    ],
+    correct: 1,
+    explanation: "Falso. O ronronar pode ocorrer em situações de estresse como mecanismo de autoconforto e autorregulação. Não deve ser interpretado isoladamente como sinal de calma."
+  },
+  {
+    type: "Verdadeiro ou Falso",
+    difficulty: 1,
+    cat: "📏",
+    text: "VERDADEIRO ou FALSO: A caixa de transporte deve ser suficientemente grande para o gato ficar em pé e conseguir dar a volta dentro dela.",
+    options: [
+      "Verdadeiro — o tamanho adequado é fundamental para o conforto",
+      "Falso — caixas menores são mais seguras pois limitam os movimentos"
+    ],
+    correct: 0,
+    explanation: "Verdadeiro. A caixa deve permitir que o gato fique em pé e se vire completamente — isso é essencial para o conforto mínimo durante o transporte."
+  },
+  {
+    type: "Verdadeiro ou Falso",
+    difficulty: 2,
+    cat: "🧬",
+    text: "VERDADEIRO ou FALSO: A janela de socialização dos felinos vai das 2 às 9 semanas de vida, sendo o período ideal para habituação à caixa e ao transporte.",
+    options: [
+      "Verdadeiro — esse período crítico determina a adaptabilidade futura",
+      "Falso — gatos adultos se habituam com a mesma facilidade"
+    ],
+    correct: 0,
+    explanation: "Verdadeiro. O período sensível de socialização felina concentra-se entre 2 e 9 semanas. Exposições positivas nesse período têm impacto duradouro no comportamento adulto."
+  },
+  {
+    type: "Verdadeiro ou Falso",
+    difficulty: 2,
+    cat: "😰",
+    text: "VERDADEIRO ou FALSO: As emoções do tutor não influenciam o comportamento do gato durante o atendimento veterinário.",
+    options: [
+      "Verdadeiro — gatos não leem sinais emocionais humanos",
+      "Falso — gatos são sensíveis às emoções e linguagem corporal dos tutores"
+    ],
+    correct: 1,
+    explanation: "Falso. Gatos são altamente sensíveis às feromonas, sinais faciais e posturais dos tutores. Um tutor ansioso pode amplificar o estado de alerta do gato, dificultando o manejo clínico."
+  },
+  {
+    type: "Verdadeiro ou Falso",
+    difficulty: 3,
+    cat: "🔬",
+    text: "VERDADEIRO ou FALSO: A Gabapentina pode ser usada em gatos sem necessidade de prescrição veterinária, pois é considerada um suplemento natural.",
+    options: [
+      "Verdadeiro — é um ansiolítico natural de baixo risco",
+      "Falso — é um fármaco que requer avaliação e prescrição veterinária"
+    ],
+    correct: 1,
+    explanation: "Falso. A Gabapentina é um fármaco que requer avaliação clínica individual, prescrição veterinária e ajuste de dose — especialmente em pacientes com comorbidades renais."
+  },
+
+  // ── ANÁLISE DE CASO ──
+  {
+    type: "Caso clínico",
+    difficulty: 2,
+    cat: "🏥",
+    text: "CASO: Manuela leva seu gato Biscuit (4 anos, saudável) ao HUVet. Dentro do carro, Biscuit vocaliza incessantemente e fica tentando abrir a caixa. O que Manuela poderia ter feito de forma preventiva?",
+    options: [
+      "Dado um tranquilizante humano ao gato antes de sair",
+      "Habituado Biscuit à caixa gradualmente em casa e feito passeios de carro sem destino veterinário",
+      "Levado Biscuit solto no colo para ele se sentir mais seguro",
+      "Esperado Biscuit chegar ao consultório com a ansiedade já resolvida"
+    ],
+    correct: 1,
+    explanation: "A habituação gradual à caixa em casa e passeios de dessensibilização quebram a associação negativa 'caixa → carro → veterinário', reduzindo drasticamente o estresse no transporte."
+  },
+  {
+    type: "Caso clínico",
+    difficulty: 3,
+    cat: "🏥",
+    text: "CASO: Félix é um gato de 7 anos com histórico de hiperatividade e agressividade em consultas anteriores. Ao perguntar sobre alternativas, o veterinário menciona uma medicação pré-consulta. Qual é o fármaco indicado nessa situação pelo GEFel?",
+    options: [
+      "Diazepam oral 30 minutos antes da consulta",
+      "Acepromazina intramuscular no consultório",
+      "Gabapentina oral 90–120 minutos antes da consulta",
+      "Melatonina sublingual na véspera da consulta"
+    ],
+    correct: 2,
+    explanation: "O GEFel indica a Gabapentina como tranquilizante pré-consulta para gatos nervosos ou com histórico de complicações, administrada aproximadamente 90–120 minutos antes do atendimento, sob prescrição veterinária."
+  },
+  {
+    type: "Caso clínico",
+    difficulty: 2,
+    cat: "🏥",
+    text: "CASO: Chegando ao HUVet, Luna está com as orelhas achatadas, pupilas dilatadas e imóvel no fundo da caixa. Qual é a interpretação correta e a conduta inicial?",
+    options: [
+      "Luna está com sono — o transporte foi muito confortável",
+      "Luna está com fome — oferecer petisco imediatamente",
+      "Luna apresenta sinais de medo intenso — aguardar em ambiente tranquilo antes de iniciar o exame",
+      "Luna está em hipotermia — aquecer imediatamente com cobertores quentes"
+    ],
+    correct: 2,
+    explanation: "Orelhas achatadas, pupilas dilatadas e imobilidade são sinais clássicos de resposta de medo intenso (congelamento). A conduta correta é aguardar em ambiente silencioso, sem forçar a saída da caixa."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 3,
+    cat: "🔬",
+    text: "Qual estrutura neurológica é responsável pela resposta de 'congelamento' (freeze) em gatos frente a ameaças desconhecidas?",
+    options: [
+      "Corpo caloso — integração inter-hemisférica",
+      "Amígdala — processamento do medo e respostas defensivas",
+      "Hipocampo — memória episódica de longo prazo",
+      "Cerebelo — coordenação motora e equilíbrio"
+    ],
+    correct: 1,
+    explanation: "A amígdala é a estrutura central no processamento do medo. Ao detectar uma ameaça, ela coordena as respostas defensivas — incluindo congelamento, fuga e luta — através de vias do sistema límbico."
+  },
+  {
+    type: "Múltipla escolha",
+    difficulty: 1,
+    cat: "📱",
+    text: "Para dúvidas sobre se seu gato é candidato ao uso de Gabapentina antes da consulta, o GEFel orienta que o tutor:",
+    options: [
+      "Compre diretamente na farmácia sem consultar o veterinário",
+      "Pesquise a dose em grupos de Facebook de donos de gatos",
+      "Entre em contato via WhatsApp com o setor para avaliação",
+      "Não faça nada — apenas aguarde a consulta normalmente"
+    ],
+    correct: 2,
+    explanation: "O GEFel orienta explicitamente que tutores de gatos nervosos entrem em contato via WhatsApp (54 98110-3931) para verificar se o animal é candidato ao uso de Gabapentina como tranquilizante prévio."
+  }
+];
+
+let current = 0;
+let correct = 0;
+let wrong = 0;
+let answered = false;
+
+function startQuiz() {
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('results-panel').classList.remove('visible');
+  renderQuestion();
+}
+
+function resetQuiz() {
+  current = 0; correct = 0; wrong = 0; answered = false;
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('results-panel').classList.remove('visible');
+  document.getElementById('q-current').textContent = '1';
+  document.getElementById('q-correct').textContent = '0';
+  document.getElementById('q-wrong').textContent = '0';
+  document.getElementById('progress-fill').style.width = '0%';
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const letters = ['A', 'B', 'C', 'D'];
+  answered = false;
+
+  const diffDots = Array.from({length: 3}, (_, i) =>
+    `<span class="dot ${i < q.difficulty ? 'filled' : ''}"></span>`
+  ).join('');
+
+  const optionsHTML = q.options.map((opt, i) => `
+    <button class="option-btn" onclick="selectOption(${i})" id="opt-${i}">
+      <span class="option-letter">${letters[i] || (i === 0 ? 'V' : 'F')}</span>
+      ${opt}
+    </button>
+  `).join('');
+
+  document.getElementById('question-container').innerHTML = `
+    <div class="question-card">
+      <div class="card-header">
+        <div class="card-type-badge">${q.type}</div>
+        <div class="card-question">
+          <p class="q-label">Questão ${current + 1} de ${questions.length}</p>
+          <p class="q-text">${q.text}</p>
+        </div>
+        <div class="card-meta">
+          <div class="cat-icon">${q.cat}</div>
+          <p class="card-meta-label">Tema</p>
+        </div>
+      </div>
+      <div class="options-grid">${optionsHTML}</div>
+      <div class="feedback-box" id="feedback"></div>
+      <div class="card-footer">
+        <span class="difficulty">Dificuldade <span class="dots">${diffDots}</span></span>
+        <button class="btn" id="next-btn" style="display:none" onclick="nextQuestion()">
+          ${current < questions.length - 1 ? 'Próxima →' : 'Ver resultado →'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.option-btn');
+  const fb = document.getElementById('feedback');
+
+  btns.forEach(b => b.disabled = true);
+
+  if (idx === q.correct) {
+    btns[idx].classList.add('correct');
+    correct++;
+    fb.innerHTML = `<strong>✓ Correto!</strong>${q.explanation}`;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    wrong++;
+    fb.innerHTML = `<strong>✗ Incorreto.</strong>${q.explanation}`;
+  }
+
+  fb.classList.add('visible');
+
+  document.getElementById('q-correct').textContent = correct;
+  document.getElementById('q-wrong').textContent = wrong;
+  document.getElementById('next-btn').style.display = 'block';
+  document.getElementById('progress-fill').style.width = ((current + 1) / questions.length * 100) + '%';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    showResults();
+  } else {
+    document.getElementById('q-current').textContent = current + 1;
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('visible');
+  document.getElementById('final-score').textContent = correct;
+
+  let msg = '';
+  if (correct >= 18) msg = 'Excelente! Domínio completo do conteúdo — futuro especialista em medicina felina.';
+  else if (correct >= 14) msg = 'Muito bem! Bom desempenho — revise os pontos que errou e você estará pronto.';
+  else if (correct >= 10) msg = 'Razoável. Há lacunas importantes — releia os módulos de comportamento e farmacologia.';
+  else msg = 'Recomendamos rever todo o material com atenção antes de tentar novamente.';
+
+  document.getElementById('final-msg').textContent = msg;
+}
+</script>
+
+</body>
+</html>
